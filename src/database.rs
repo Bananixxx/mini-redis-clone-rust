@@ -10,8 +10,8 @@ impl Database {
         Database { entries: HashMap::new() }
     }
 
-    pub fn set(&mut self, key: String, value: String, ttl: u32) {
-        let entry = entry::create_entry(value, ttl);
+    pub fn set(&mut self, key: String, r#type: String, value: String, ttl: u32) {
+        let entry = entry::create_entry(r#type, value, ttl);
         self.entries.insert(key, entry);
     }
 

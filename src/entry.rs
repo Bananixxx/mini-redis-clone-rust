@@ -1,23 +1,44 @@
 
 pub struct Entry {
+    r#type: String,
     value: String,
     ttl: u32,
+    length: usize
 }
 
-pub fn create_entry(value: String, ttl: u32) -> Entry {
-    Entry { value, ttl }
+pub fn get_type(entry: &Entry) -> &str {
+    &entry.r#type
 }
 
-pub fn update_entry(entry: &mut Entry, new_value: String, new_ttl: u32) {
-    entry.value = new_value;
-    entry.ttl = new_ttl;
+pub fn set_type(entry: &mut Entry, type_: String) {
+    entry.r#type = type_;
 }
 
-pub fn display_entry(entry: &Entry) {
-    println!("Entry value: {}", entry.value);
-    println!("Entry TTL: {}", entry.ttl);
+pub fn get_value(entry: &Entry) -> &str {
+    &entry.value
 }
 
-pub fn delete_entry(entry: &mut Option<Entry>) {
-    *entry = None;
+pub fn set_value(entry: &mut Entry, value: String) {
+    entry.value = value;
+}
+
+pub fn get_ttl(entry: &Entry) -> u32 {
+    entry.ttl
+}
+
+pub fn set_ttl(entry: &mut Entry, ttl: u32) {
+    entry.ttl = ttl;
+}
+
+pub fn get_length(entry: &Entry) -> usize {
+    entry.length
+}
+
+pub fn set_length(entry: &mut Entry, length: usize) {
+    entry.length = length;
+}
+
+pub fn create_entry(type_: String, value: String, ttl: u32) -> Entry {
+    let length = value.len();
+    Entry { r#type: type_, value, ttl, length }
 }
