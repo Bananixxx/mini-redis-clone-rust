@@ -62,6 +62,22 @@ pub fn handle_command(stream: &mut TcpStream, db: &Arc<Mutex<Database>>, argumen
 
             let _ = stream.write_all(b"OK\n");
         }
+        "DELETE" => {
+            let Some(key) = command_args.first() else {
+                let _ = stream.write_all(b"Error: DELETE requires a key\n");
+                return;
+            };
+
+            let response = {
+                let mut guard = db.lock().unwrap();
+                match guard.delete(key) {
+                    Some(entry) => format!("OK\n"),
+                    None => "Not found\n".to_string(),
+                }
+            };
+
+            let _ = stream.write_all(response.as_bytes());
+        }
         _ => {
             let response = format!("Error: Unknown command '{}'\n", command);
             let _ = stream.write_all(response.as_bytes());

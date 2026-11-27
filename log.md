@@ -11,3 +11,10 @@
 - **Practiced:** Implementing a basic TCP echo handler using `Read`, `Write`, `TcpStream` and a fixed-size 512-byte buffer.
 - **Challenges:** Understanding stream-based communication, handling partial reads, managing mutable access to the stream and handling I/O errors.
 - **Next:** Communication protocol.
+
+### 3. Rust — Command Handling & Synchronization | 27.11.2026
+
+- **Learned:** Command dispatching, pattern matching, shared state management using `Arc<Mutex<T>>`, and synchronized access to shared resources.
+- **Practiced:** Implementing a command handler, parsing command arguments, validating input, accessing the database through a shared mutex, and sending responses over TCP.
+- **Challenges:** Understanding shared ownership, thread-safe database access, mutex locking, borrowing command arguments, and managing lock scope.
+- **Next:** Continue expanding the command handling.
