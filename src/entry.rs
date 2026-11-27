@@ -6,39 +6,43 @@ pub struct Entry {
     length: usize
 }
 
-pub fn get_type(entry: &Entry) -> &str {
-    &entry.r#type
-}
+impl Entry {
+    pub fn new(r#type: String, value: String, ttl: u32) -> Self {
+        let length = value.len();
+        Self {
+            r#type,
+            value,
+            ttl,
+            length,
+        }
+    }
 
-pub fn set_type(entry: &mut Entry, type_: String) {
-    entry.r#type = type_;
-}
+    pub fn get_type(&self) -> &str {
+        &self.r#type
+    }
 
-pub fn get_value(entry: &Entry) -> &str {
-    &entry.value
-}
+    pub fn set_type(&mut self, r#type: String) {
+        self.r#type = r#type;
+    }
 
-pub fn set_value(entry: &mut Entry, value: String) {
-    entry.value = value;
-}
+    pub fn get_value(&self) -> &str {
+        &self.value
+    }
 
-pub fn get_ttl(entry: &Entry) -> u32 {
-    entry.ttl
-}
+    pub fn set_value(&mut self, value: String) {
+        self.length = value.len();
+        self.value = value;
+    }
 
-pub fn set_ttl(entry: &mut Entry, ttl: u32) {
-    entry.ttl = ttl;
-}
+    pub fn get_ttl(&self) -> u32 {
+        self.ttl
+    }
 
-pub fn get_length(entry: &Entry) -> usize {
-    entry.length
-}
+    pub fn set_ttl(&mut self, ttl: u32) {
+        self.ttl = ttl;
+    }
 
-pub fn set_length(entry: &mut Entry, length: usize) {
-    entry.length = length;
-}
-
-pub fn create_entry(type_: String, value: String, ttl: u32) -> Entry {
-    let length = value.len();
-    Entry { r#type: type_, value, ttl, length }
+    pub fn get_length(&self) -> usize {
+        self.length
+    }
 }
